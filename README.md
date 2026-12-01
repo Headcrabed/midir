@@ -44,7 +44,7 @@ The `winmidi2` feature can't be combined with `winrt`. Virtual ports aren't supp
 
 #### Ports change while your app runs
 
-midir currently can only tell your app when a port is added, removed or renamed on ALSA backend. That's a gap in midir today. Most of this was already true with WinMM, but it happens much more with Windows MIDI Services:
+midir currently can only tell your app when a port is added, removed or renamed on ALSA and Windows MIDI Services backend. That's a gap in midir today. Most of this was already true with WinMM, but it happens much more with Windows MIDI Services:
 - **People can rename ports.** A port's name can change while your app is running.
 - **Ports come and go.** Bluetooth LE MIDI, Network MIDI 2.0 and other newer transports add and remove ports often. Windows keeps the WinMM port numbers in one unbroken run, so when a port goes away, the numbers after it move down. A device that's removed and comes back often gets a different number.
 - **Don't check for new ports in a tight loop.** Each full check is hard on Windows' Plug and Play system. If it runs on your UI thread and the PC has more than a few ports, your app can stop responding, and Windows will mark it as not responding.
